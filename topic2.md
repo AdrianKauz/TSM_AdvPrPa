@@ -11,6 +11,13 @@
 - **Lazy evaluation:** Haskell specifies non-strict semantics; GHC typically implements them using call-by-need (thunks are computed once and cached for shared references). Enables modular composition, such as separating producers and consumers with `take 5 [1..]`, at the cost of potential thunk buildup.
 - **Statically-typed:** Enforces strong compile-time type safety via a type system based on Hindley-Milner, extended with type classes, and algebraic data types (e.g., `Maybe` instead of `null`). Prevents silent coercions such as treating `Int` as `Bool` or `String`. Some advanced features (e.g., GADTs, `RankNTypes`) require explicit signatures, and partial functions like `head []` can still fail at runtime.
 
+### Some Haskell projects
+- [Pandoc](https://github.com/jgm/pandoc) an universal markup converter.
+- [xmonad](https://github.com/xmonad/xmonad) a Tiling-Window-Manager for X11.
+- [shellcheck](https://github.com/koalaman/shellcheck) a static analysis tool for shell scripts.
+- [Haskell GitHub-Topic](https://github.com/topics/haskell/) (other projects)
+- [Facebook](https://engineering.fb.com/2015/06/26/security/fighting-spam-with-haskell/) Fighting spam with Haskell
+
 > _"Haskell (/ˈhæskəl/) is a general-purpose, statically-typed, purely functional programming language with type inference and lazy evaluation."_  
 > <small>_(Wikipedia)_</small>
 
@@ -539,6 +546,8 @@ map (\xs -> negate (sum (tail xs))) [[1,2,3],[4,5,6],[7,8]]
 map (negate . sum . tail) [[1,2,3],[4,5,6],[7,8]]
 ```
 - Result: `[-5, -11, -8]`
+
+<br>
 
 ## 2.20 Advantage of Higher-Order Functions
 - Avoid repetition! Write little functions and combine them:<br>`addresses = sort . (map email) . (filter isEnrolled)`
